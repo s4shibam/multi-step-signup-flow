@@ -51,10 +51,15 @@ export const SuccessModal = ({
   return (
     <Modal isOpen={isOpen} className="max-w-[479px] p-8">
       <div className="flex flex-col items-center gap-5">
-        <CircleCheck className="size-14 text-brand-blue-300" strokeWidth={1.5} />
+        <CircleCheck
+          className="size-14 text-brand-blue-300"
+          strokeWidth={1.5}
+        />
 
         <div className="text-center">
-          <h2 className="text-2xl font-semibold text-text-4">You&apos;re all set!</h2>
+          <h2 className="text-2xl font-semibold text-text-4">
+            You&apos;re all set!
+          </h2>
           <p className="mt-1 text-sm text-text-3">
             Here&apos;s a quick summary of your account details
           </p>
@@ -63,9 +68,14 @@ export const SuccessModal = ({
         <div className="w-full rounded-2xl bg-neutral-100 p-5">
           <dl className="flex flex-col gap-3">
             {rows.map(({ label, value }) => (
-              <div key={label} className="flex items-center justify-between gap-4">
+              <div
+                key={label}
+                className="flex items-center justify-between gap-4"
+              >
                 <dt className="text-sm text-neutral-500">{label}</dt>
-                <dd className="text-sm font-medium text-neutral-900">{value}</dd>
+                <dd className="text-sm font-medium text-neutral-900">
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -76,7 +86,11 @@ export const SuccessModal = ({
           <span>Your account is secured with bank-grade security</span>
         </div>
 
-        <Button variant="primary" className="w-1/2 mt-4" onClick={onGoToDashboard}>
+        <Button
+          variant="primary"
+          className="w-1/2 mt-4"
+          onClick={onGoToDashboard}
+        >
           Go To Dashboard
         </Button>
       </div>
