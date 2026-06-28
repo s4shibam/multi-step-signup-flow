@@ -2,11 +2,12 @@
 
 @theme {
   --color-brand-blue: #0054fd;
+  --color-brand-blue-100: #729cf0;
   --color-brand-blue-300: #4b59d5;
 
   --color-border: #d9e0e6;
 
-  --color-star: #ff9675;
+  --color-danger: #ff9675;
 
   --color-text-1: #d9e0e6;
   --color-text-2: #8292a1;
