@@ -39,15 +39,18 @@ export const Select = ({
   return (
     <div className="flex flex-col gap-1">
       {label && (
-        <label htmlFor={id} className="text-sm text-text-2">
+        <label htmlFor={id} className="text-lg text-text-2">
           {label}
           {required && <span className="ml-0.5 text-danger">*</span>}
         </label>
       )}
       <div
         className={cn(
-          'flex w-full items-center rounded-2xl border px-4 h-19',
-          error ? 'border-danger/75' : 'border-brand-blue',
+          'flex w-full items-center rounded-2xl border px-4 h-19 transition-all duration-200',
+          'focus-within:ring-2',
+          error
+            ? 'border-danger/75 focus-within:ring-danger/10'
+            : 'border-brand-blue focus-within:ring-brand-blue/10',
           disabled && 'cursor-not-allowed opacity-60',
           className
         )}
@@ -77,9 +80,9 @@ export const Select = ({
         <ChevronDown className="ml-2 size-6 shrink-0 text-text-2" />
       </div>
       {error ? (
-        <p className="text-xs text-danger">{error}</p>
+        <p className="text-xs text-danger ml-3">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-text-2">{hint}</p>
+        <p className="text-xs text-text-2 ml-3">{hint}</p>
       ) : null}
     </div>
   )

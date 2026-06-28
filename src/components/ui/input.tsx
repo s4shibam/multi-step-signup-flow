@@ -30,9 +30,9 @@ export const Input = ({
   onChange,
 }: InputProps) => {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 w-full">
       {label && (
-        <label htmlFor={id} className="text-sm text-text-2">
+        <label htmlFor={id} className="text-lg text-text-2 ml-3">
           {label}
           {required && <span className="ml-0.5 text-danger">*</span>}
         </label>
@@ -46,15 +46,18 @@ export const Input = ({
         placeholder={placeholder}
         disabled={disabled}
         className={cn(
-          'w-full rounded-2xl border px-4 h-19 text-base text-text-6 placeholder:text-border outline-none disabled:cursor-not-allowed disabled:opacity-60',
-          error ? 'border-danger/75' : 'border-brand-blue',
+          'w-full rounded-2xl border px-4 h-19 text-base text-text-6 placeholder:text-border outline-none transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60',
+          'focus:ring-2',
+          error
+            ? 'border-danger/75 focus:ring-danger/10'
+            : 'border-brand-blue focus:ring-brand-blue/10',
           className
         )}
       />
       {error ? (
-        <p className="text-xs text-danger">{error}</p>
+        <p className="text-xs text-danger ml-3">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-text-2">{hint}</p>
+        <p className="text-xs text-text-2 ml-3">{hint}</p>
       ) : null}
     </div>
   )

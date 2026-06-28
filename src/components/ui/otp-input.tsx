@@ -9,6 +9,7 @@ type OtpInputProps = {
   hint?: string
   error?: string
   disabled?: boolean
+  labelClassName?: string
   className?: string
   onChange: (value: string) => void
 }
@@ -20,6 +21,7 @@ export const OtpInput = ({
   hint,
   error,
   disabled = false,
+  labelClassName = '',
   className = '',
   onChange,
 }: OtpInputProps) => {
@@ -71,8 +73,12 @@ export const OtpInput = ({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      {label && <p className="text-sm text-text-2">{label}</p>}
-      <div className="flex gap-3">
+      {label && (
+        <p className={cn('text-lg text-text-2 ml-3', labelClassName)}>
+          {label}
+        </p>
+      )}
+      <div className="flex gap-10">
         {digits.map((digit, i) => (
           <input
             key={i}
@@ -98,9 +104,9 @@ export const OtpInput = ({
         ))}
       </div>
       {error ? (
-        <p className="text-xs text-danger">{error}</p>
+        <p className="text-xs text-danger ml-3">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-text-2">{hint}</p>
+        <p className="text-xs text-text-2 ml-3">{hint}</p>
       ) : null}
     </div>
   )

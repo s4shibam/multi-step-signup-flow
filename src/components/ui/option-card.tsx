@@ -28,7 +28,7 @@ export const OptionCard = ({
       onClick={() => onSelect?.(value)}
       disabled={disabled}
       className={cn(
-        'flex w-full cursor-pointer items-center gap-4 rounded-2xl border px-5 h-19 text-left transition-all duration-200 drop-shadow-sm disabled:cursor-not-allowed disabled:opacity-60',
+        'flex w-full cursor-pointer items-center gap-8 rounded-2xl border px-5 h-19 text-left transition-all duration-200 drop-shadow-sm disabled:cursor-not-allowed disabled:opacity-60',
         selected
           ? 'border-brand-blue bg-white'
           : 'border-border bg-white hover:border-brand-blue-100',
